@@ -1,22 +1,33 @@
-import Header from "@/Components/modules/Header";
-import MenuComponent from "@/Components/templates/Index/Menu";
-import React from "react";
+import PageHeader from "@/Components/layout/PageHeader";
+import MenuExplorer from "@/Components/menu/MenuExplorer";
+import SeoHead from "@/Components/ui/SeoHead";
+import { useLanguage } from "@/context/LanguageContext";
+import { menu } from "@/data/catalog";
 
-export default function Menu({ menu }) {
+export default function MenuPage({ products }) {
+  const { dict } = useLanguage();
+  const m = dict.menu;
+
   return (
     <>
-      <Header prevPage="Home" currentPage="Menu" />
-      <MenuComponent products={menu} />
+      <SeoHead title={m.pageTitle} description={m.pageSubtitle} />
+      <PageHeader
+        title={m.pageTitle}
+        breadcrumb={m.breadcrumb}
+        subtitle={m.pageSubtitle}
+      />
+      <section className="mx-auto max-w-6xl px-5 py-14 sm:px-6 lg:px-8">
+        <MenuExplorer products={products} />
+      </section>
     </>
   );
 }
 
 export async function getStaticProps() {
-  const res = await fetch("https://luck-clever-sunshine.glitch.me/menu");
-  const menu = await res.json();
   return {
     props: {
-      menu,
+      products: menu,
     },
+    revalidate: 60 * 60 * 12,
   };
 }

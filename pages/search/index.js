@@ -1,29 +1,36 @@
-import Header from "@/Components/modules/Header";
-import React from "react";
-import SearchResult from "@/Components/templates/SearchResult";
+import PageHeader from "@/Components/layout/PageHeader";
+import MenuExplorer from "@/Components/menu/MenuExplorer";
+import SeoHead from "@/Components/ui/SeoHead";
+import { useLanguage } from "@/context/LanguageContext";
+import { menu } from "@/data/catalog";
 
-export default function Search(props) {
+export default function SearchPage({ products, initialQuery }) {
+  const { dict } = useLanguage();
+  const s = dict.pages.search;
+
   return (
     <>
-      <Header prevPage="home" currentPage="search" />
-      <SearchResult searchResult={props.searchResult} />
+      <SeoHead title={s.title(initialQuery)} description={s.subtitle} />
+      <PageHeader
+        title={s.title(initialQuery)}
+        breadcrumb={s.breadcrumb}
+        subtitle={s.subtitle}
+      />
+      <section className="mx-auto max-w-6xl px-5 py-14 sm:px-6 lg:px-8">
+        <MenuExplorer products={products} initialQuery={initialQuery} />
+      </section>
     </>
   );
 }
 
 export async function getServerSideProps(context) {
-  const { query } = context;
+  const rawQuery = context.query?.q;
+  const initialQuery = typeof rawQuery === "string" ? rawQuery : "";
 
-  const res = await fetch("https://luck-clever-sunshine.glitch.me/menu");
-  const data = await res.json();
-  const searchResult = data.filter(
-    (item) =>
-      item.type.toLowerCase().includes(query.q.toLowerCase()) ||
-      item.title.toLowerCase().includes(query.q.toLowerCase())
-  );
   return {
     props: {
-      searchResult,
+      products: menu,
+      initialQuery,
     },
   };
 }

@@ -1,69 +1,51 @@
-# cafe-website-next-js
+# Roast & Ritual — Specialty Coffee Bar & Roastery
 
-# Project Title
+A warm, editorial specialty coffee storefront and table reservation experience built with Next.js, React, and Tailwind CSS.
 
-✅ online_shop (Vegefoods) 🛒
+## Highlights
 
-## Table of contents
-  - 🕶[Features](#features)
-  - 🛠[Built with](#built-with)
-  - 🖼[Screenshot](#screenshot)
-  - 🖱 [Link](#links)
-  - 👩‍💻[Author](#author)
-  - 🛅[Backend](#API)
-  - 💻[Run Locally](#Run_Locally)
+- **Curated Menu & Product Explorer**: Client-side search across titles, origins, and tasting notes, category tabs (`Hot Coffee`, `Cold Coffee`, `Bakery`, `Whole Beans`), sorting, and saved favorites persisted in `localStorage`.
+- **Configurable Product Detail Pages**: Dynamic variant pricing for drink size, milk choice, and bean grind style, brew guide specs, allergens, related pairings, and guest reviews with instant submission.
+- **Slide-Over Bag & Demo Checkout**: Hydration-safe cart state with quantity steppers, free-delivery progress bar, promo code support (`RITUAL15`, `COBBLE10`), accessible toast notifications, and express checkout order confirmation (`RR-XXXX`).
+- **Table Reservations & Upcoming Bookings**: Accessible validated reservation form backed by Next.js API routes with client-side upcoming bookings management and cancellation.
+- **Performance & Accessibility**: Self-hosted `Fraunces` and `Plus Jakarta Sans` via `next/font/google`, lazy/eager image loading with graceful fallback containers, skip-to-content navigation, `focus-visible` states, tabular numerals, and `prefers-reduced-motion` support.
+- **SEO Ready**: Reusable OpenGraph and Twitter Card metadata component across every route.
 
+## Tech Stack
 
-## Features
+- **Framework**: Next.js (Pages Router — SSG, ISR, SSR, API Routes)
+- **UI & Styling**: React 19, Tailwind CSS v4, Lucide Icons
+- **Forms**: React Hook Form
+- **State Persistence**: React Context + hydration-safe `localStorage`
 
-- visit menu
-- subscribe to newsletter
-- reserve a table
+## Project Structure
 
-# 💻 Tech Stack:
-![CSS3](https://img.shields.io/badge/css3-%231572B6.svg?style=plastic&logo=css3&logoColor=white) ![HTML5](https://img.shields.io/badge/html5-%23E34F26.svg?style=plastic&logo=html5&logoColor=white) ![JavaScript](https://img.shields.io/badge/javascript-%23323330.svg?style=plastic&logo=javascript&logoColor=%23F7DF1E) ![Nextjs](https://img.shields.io/badge/nextjs-F9DC3e?style=plastic&logo=nextjs&logoColor=violet) ![React](https://img.shields.io/badge/react-%2320232a.svg?style=plastic&logo=react&logoColor=%2361DAFB)  ![Babel](https://img.shields.io/badge/Babel-F9DC3e?style=plastic&logo=babel&logoColor=black)  ![NPM](https://img.shields.io/badge/NPM-%23000000.svg?style=plastic&logo=npm&logoColor=white) ![Swiperjs](https://img.shields.io/badge/swiper-js-DB7093?style=plastic&logo=styled-components&logoColor=white) 
-
-## Screenshots
-🏠 homepage
-![screencapture-file-C-Users-farzane-AppData-Local-Temp-Rar-EXa21816-35198-index-html-2024-01-24-19_20_31](https://github.com/Farzane2630/cafe-website-next-js/assets/110881082/1f54b116-762c-4343-9f34-a45c2b4e4a5c)
-
-
-## 🔗 Links
-[![portfolio](https://img.shields.io/badge/github-000?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Farzane2630)
-
-[![linkedin](https://img.shields.io/badge/linkedin-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/farzane-kazemi/)
-
-
-
-## Author
-
-- [@Farzane2630](https://github.com/Farzane2630)
-
-
-## Run Locally
-
-Clone the project
-
-```bash
-  git clone https://github.com/Farzane2630/cafe-website-next-js
+```text
+Components/
+  cart/       # Slide-over bag drawer & express checkout flow
+  forms/      # Newsletter, reservation, and contact forms
+  home/       # Editorial homepage sections
+  layout/     # Navbar, Footer, PageHeader, and app shell
+  menu/       # MenuCard & MenuExplorer with search/filter/sort
+  product/    # ProductDetailView with variants & reviews
+  ui/         # SmartImage, RatingStars, ToastContainer, SeoHead
+context/      # CartContext & ToastContext
+data/         # Rich coffee catalog, services, and reviews
+lib/          # Currency formatting, class helpers, safe storage
+pages/        # Next.js routes & hardened API endpoints
 ```
 
-Install dependencies
+## Local Development
 
 ```bash
-  npm install
+npm install
+npm run dev
 ```
 
-Run the app
+Visit `http://localhost:3000`.
 
-```bash
-  npm run dev
-```
+## Deploying to Vercel
 
-Run the server
-
-```bash
-  npm run server
-```
-
- 
+1. Push this repository to GitHub.
+2. Import the project in Vercel — Next.js is detected automatically with zero extra environment variables required.
+3. Run `npm run build` as the build command (default) and deploy.

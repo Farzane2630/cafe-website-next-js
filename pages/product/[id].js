@@ -1,33 +1,31 @@
-import Header from "@/Components/modules/Header";
-import ProductsDetails from "@/Components/modules/Products/ProductDetails";
-import Testimonial from "@/Components/templates/Index/Testimonial";
-import React from "react";
+import ProductDetailView from "@/Components/product/ProductDetailView";
+import SeoHead from "@/Components/ui/SeoHead";
+import { useLanguage } from "@/context/LanguageContext";
+import { localizeProduct } from "@/lib/localize";
+import { comments, menu } from "@/data/catalog";
 
-export default function Product({ product, productComments }) {
-  console.log(productComments);
+export default function ProductPage({ product, productComments, relatedProducts }) {
+  const { locale } = useLanguage();
+  const localized = localizeProduct(product, locale);
+
   return (
     <>
-      <Header currentPage={product.title} prevPage="menu" />
-      <ProductsDetails data={product} />
-
-      {productComments ? (
-        // productComments.slice(0,6).map(comment=>(
-        //   <div className="container">
-        <Testimonial comments={productComments} />
-      ) : (
-        // </div>
-        // ))
-        ""
-      )}
+      <SeoHead
+        title={localized.title}
+        description={localized.desc}
+        image={product.img}
+      />
+      <ProductDetailView
+        product={product}
+        initialComments={productComments}
+        relatedProducts={relatedProducts}
+      />
     </>
   );
 }
 
 export async function getStaticPaths() {
-  const res = await fetch(`https://luck-clever-sunshine.glitch.me/menu`);
-  const data = await res.json();
-
-  const paths = data.map((product) => ({
+  const paths = menu.map((product) => ({
     params: {
       id: String(product.id),
     },
@@ -40,26 +38,24 @@ export async function getStaticPaths() {
 }
 
 export async function getStaticProps(context) {
-  const { params } = context;
+  const id = Number(context.params?.id);
+  const product = menu.find((item) => item.id === id);
 
-  const res = await fetch(
-    `https://luck-clever-sunshine.glitch.me/menu/${params.id}`
-  );
-  const product = await res.json();
+  if (!product) {
+    return { notFound: true };
+  }
 
-  const Comments = await fetch(
-    `https://luck-clever-sunshine.glitch.me/comments`
-  );
-  const AllComments = await Comments.json();
-
-  const productComments = AllComments.filter(
-    (data) => data.productID === +params.id
-  );
+  const productComments = comments.filter((item) => item.productID === id);
+  const relatedProducts = menu
+    .filter((item) => item.id !== id)
+    .sort((a, b) => Number(a.type === product.type) - Number(b.type === product.type))
+    .slice(0, 3);
 
   return {
     props: {
       product,
       productComments,
+      relatedProducts,
     },
     revalidate: 60 * 60 * 12,
   };
