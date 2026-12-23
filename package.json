@@ -23,7 +23,7 @@
     "postcss": "^8.5.35",
     "react": "^19",
     "react-dom": "^19",
-    "react-hook-form": "^7.92.0",
+    "react-hook-form": "^7.94.0",
     "swiper": "^14.4.0",
     "tailwindcss": "^4.3.5"
   }
